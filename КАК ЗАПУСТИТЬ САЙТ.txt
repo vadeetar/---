@@ -15,6 +15,17 @@
 
    & "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" app.py --showcase --port 8002
 
+Батник сохраняет базу в папке данных текущего пользователя:
+   %LOCALAPPDATA%\VebService\recruit.db
+Поэтому проект можно распаковать в папку, где нет права на запись.
+При запуске вручную из PowerShell база по умолчанию создаётся рядом с app.py.
+Если в этой папке нет права на запись, сначала создайте отдельную папку:
+
+   New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\VebService"
+
+Затем запустите приложение с параметром:
+   py -3 app.py --showcase --port 8002 --db "$env:LOCALAPPDATA\VebService\recruit.db"
+
 На другом компьютере потребуется Python 3.10 или новее с модулем sqlite3.
 Если порт 8002 занят другой программой, замените 8002 в команде на 8080
 и откройте http://127.0.0.1:8080/
